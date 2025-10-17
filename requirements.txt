@@ -1,0 +1,12 @@
+pandas
+requests-mock
+seaborn
+jinja2
+scipy
+
+pylint
+pytest
+coverage
+black
+sphinx
+sphinx-rtd-theme
