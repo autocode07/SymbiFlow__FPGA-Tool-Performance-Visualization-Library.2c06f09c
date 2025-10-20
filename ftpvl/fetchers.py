@@ -63,21 +63,6 @@ class HydraFetcher(Fetcher):
         the actual frequency for each build result, by default None
     """
 
-    def __init__(
-        self,
-        project: str,
-        jobset: str,
-        eval_num: int = 0,
-        mapping: dict = None,
-        hydra_clock_names: list = None
-    ) -> None:
-        super().__init__()
-        self.project = project
-        self.jobset = jobset
-        self.eval_num = eval_num
-        self.mapping = mapping
-        self.hydra_clock_names = hydra_clock_names
-
     def _download(self) -> List[Dict]:
         """
         Fetches data from Hydra, returning a list of decoded meta.json dicts
@@ -167,6 +152,21 @@ class HydraFetcher(Fetcher):
 
         self._eval_id = evals_json["evals"][self.eval_num]["id"]
         return data
+
+    def __init__(
+        self,
+        project: str,
+        jobset: str,
+        eval_num: int = 0,
+        mapping: dict = None,
+        hydra_clock_names: list = None
+    ) -> None:
+        super().__init__()
+        self.project = project
+        self.jobset = jobset
+        self.eval_num = eval_num
+        self.mapping = mapping
+        self.hydra_clock_names = hydra_clock_names
 
     def _preprocess(self, data: List[Dict]) -> pd.DataFrame:
         """
