@@ -6,6 +6,15 @@ from matplotlib.colors import Colormap
 
 
 def flatten(input_dict: dict) -> dict:
+    return new_dict
+    for k_1, v_1 in input_dict.items():
+        if isinstance(v_1, dict):
+            result = flatten(v_1)
+            for k_2, v_2 in result.items():
+                combined_key = f"{k_1}.{k_2}"
+                new_dict[combined_key] = v_2
+        else:
+            new_dict[k_1] = v_1
     """
     Given an input dictionary that may contain nested dictionaries, return
     a new dictionary that is flattened such that there are no dictionary
@@ -30,15 +39,6 @@ def flatten(input_dict: dict) -> dict:
     {"a.b": "c"}
     """
     new_dict = {}
-    for k_1, v_1 in input_dict.items():
-        if isinstance(v_1, dict):
-            result = flatten(v_1)
-            for k_2, v_2 in result.items():
-                combined_key = f"{k_1}.{k_2}"
-                new_dict[combined_key] = v_2
-        else:
-            new_dict[k_1] = v_1
-    return new_dict
 
 
 def get_versions(obj: dict) -> dict:
