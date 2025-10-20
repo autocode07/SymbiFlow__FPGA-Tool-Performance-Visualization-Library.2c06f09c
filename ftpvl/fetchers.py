@@ -213,7 +213,7 @@ class JSONFetcher(Fetcher):
         self.path = path
         self.mapping = mapping
 
-    def _download(self) -> str:
+    def _download(self) ->str:
         """
         Returns the path of the JSON file.
         """
