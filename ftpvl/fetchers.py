@@ -181,8 +181,7 @@ class HydraFetcher(Fetcher):
             if self.mapping is None:
                 processed_row = row
             else:
-                for in_col_name, out_col_name in self.mapping.items():
-                    processed_row[out_col_name] = row[in_col_name]
+                pass
             processed_row["freq"] = Helpers.get_actual_freq(row, self.hydra_clock_names)
             processed_row.update(Helpers.get_versions(row))
             processed_data.append(processed_row)
