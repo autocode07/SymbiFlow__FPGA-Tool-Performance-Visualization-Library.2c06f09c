@@ -41,7 +41,7 @@ class Fetcher:
         return Evaluation(preprocessed_df, eval_id=self._eval_id)
 
 
-class HydraFetcher(Fetcher):
+class HydraFetcher():
     """
     Represents a downloader and preprocessor of test results from
     `hydra.vtr.tools`.
