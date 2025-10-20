@@ -167,27 +167,6 @@ class HydraFetcher(Fetcher):
 
         self._eval_id = evals_json["evals"][self.eval_num]["id"]
         return data
-
-    def _preprocess(self, data: List[Dict]) -> pd.DataFrame:
-        """
-        Using data from _download(), processes and standardizes the data and
-        returns a Pandas DataFrame.
-        """
-        flattened_data = [Helpers.flatten(x) for x in data]
-
-        processed_data = []
-        for row in flattened_data:
-            processed_row = {}
-            if self.mapping is None:
-                processed_row = row
-            else:
-                for in_col_name, out_col_name in self.mapping.items():
-                    processed_row[out_col_name] = row[in_col_name]
-            processed_row["freq"] = Helpers.get_actual_freq(row, self.hydra_clock_names)
-            processed_row.update(Helpers.get_versions(row))
-            processed_data.append(processed_row)
-
-        return pd.DataFrame(processed_data).dropna(axis=1, how="all")
     
     def get_evaluation(self) -> Evaluation:
         return super().get_evaluation()
